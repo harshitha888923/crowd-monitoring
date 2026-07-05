@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.card{
+
+width:250px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+
+}
+
+.low{
+color:green;
+}
+
+.medium{
+color:orange;
+}
+
+.high{
+color:red;
+}
+
+button{
+
+padding:8px 15px;
+margin-top:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Campus Crowd Dashboard</h1>
+
+<div class="container">
+
+<div class="card">
+
+<h2>📚 Library</h2>
+
+<p>People : <span id="lib">35</span></p>
+
+<p class="low">Low Crowd</p>
+
+<button onclick="change('lib',1)">Entry</button>
+
+<button onclick="change('lib',-1)">Exit</button>
+
+</div>
+
+<div class="card">
+
+<h2>🍽 Canteen</h2>
+
+<p>People : <span id="can">85</span></p>
+
+<p class="high">High Crowd</p>
+
+<button onclick="change('can',1)">Entry</button>
+
+<button onclick="change('can',-1)">Exit</button>
+
+</div>
+
+<div class="card">
+
+<h2>💻 Computer Lab</h2>
+
+<p>People : <span id="lab">50</span></p>
+
+<p class="medium">Medium Crowd</p>
+
+<button onclick="change('lab',1)">Entry</button>
+
+<button onclick="change('lab',-1)">Exit</button>
+
+</div>
+
+</div>
+
+<script>
+
+function change(id,value){
+
+let count=document.getElementById(id);
+
+count.innerHTML=parseInt(count.innerHTML)+value;
+
+}
+
+</script>
+
+</body>
+
+</html>
